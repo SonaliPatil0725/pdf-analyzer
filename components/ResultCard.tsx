@@ -10,7 +10,7 @@ export default function ResultCard({ result }: ResultCardProps) {
   return (
     <div className="mt-8 bg-white shadow-lg rounded-xl p-6 border">
       <h2 className="text-2xl font-bold text-center mb-6">
-        📄 Analysis Result
+        Analysis Result
       </h2>
 
       <div className="space-y-6">
