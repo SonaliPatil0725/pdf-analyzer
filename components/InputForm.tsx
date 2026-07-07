@@ -12,11 +12,11 @@ export default function InputForm({
   loading,
 }: InputFormProps) {
   return (
-    <div>
+    <div className="space-y-4">
 
       <input
-        type="text"
-        placeholder="Paste PDF URL here..."
+        type="url"
+        placeholder="https://example.com/document.pdf"
         value={pdfUrl}
         onChange={(e) => setPdfUrl(e.target.value)}
         className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-blue-500"
@@ -24,10 +24,10 @@ export default function InputForm({
 
       <button
         onClick={handleAnalyze}
-        disabled={loading}
-        className="mt-4 w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-400"
+        disabled={loading || !pdfUrl.trim()}
+        className="w-full bg-blue-600 text-white py-3 rounded-lg hover:bg-blue-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition"
       >
-        {loading ? "Analyzing..." : "Analyze PDF"}
+        {loading ? "Analyzing PDF..." : "Analyze PDF"}
       </button>
 
     </div>

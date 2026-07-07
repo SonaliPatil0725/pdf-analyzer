@@ -1,58 +1,68 @@
-interface Result {
-  documentType: string;
-  title: string;
-  authors: string;
-  summary: string;
-  keyTakeaway: string;
-}
+import { AnalysisResult } from "@/types/analysis";
 
 interface ResultCardProps {
-  result: Result | null;
+  result: AnalysisResult | null;
 }
 
-export default function ResultCard({
-  result,
-}: ResultCardProps) {
-
+export default function ResultCard({ result }: ResultCardProps) {
   if (!result) return null;
 
   return (
-
-    <div className="mt-8 bg-gray-50 rounded-lg shadow p-6">
-
-      <h2 className="text-2xl font-bold mb-4">
-        Analysis Result
+    <div className="mt-8 bg-white shadow-lg rounded-xl p-6 border">
+      <h2 className="text-2xl font-bold text-center mb-6">
+        📄 Analysis Result
       </h2>
 
-      <div className="space-y-4">
+      <div className="space-y-6">
 
         <div>
-          <strong>Document Type:</strong>
-          <p>{result.documentType}</p>
+          <h3 className="font-semibold text-blue-600">
+            Document Type
+          </h3>
+          <p className="mt-1">{result.documentType}</p>
         </div>
 
-        <div>
-          <strong>Title:</strong>
-          <p>{result.title}</p>
-        </div>
+        <hr />
 
         <div>
-          <strong>Authors:</strong>
-          <p>{result.authors}</p>
+          <h3 className="font-semibold text-blue-600">
+            Title
+          </h3>
+          <p className="mt-1">{result.title}</p>
         </div>
 
-        <div>
-          <strong>Summary:</strong>
-          <p>{result.summary}</p>
-        </div>
+        <hr />
 
         <div>
-          <strong>Key Takeaway:</strong>
-          <p>{result.keyTakeaway}</p>
+          <h3 className="font-semibold text-blue-600">
+            Authors
+          </h3>
+          <p className="mt-1">{result.authors}</p>
+        </div>
+
+        <hr />
+
+        <div>
+          <h3 className="font-semibold text-blue-600">
+            Summary
+          </h3>
+          <p className="mt-1 leading-7">
+            {result.summary}
+          </p>
+        </div>
+
+        <hr />
+
+        <div>
+          <h3 className="font-semibold text-blue-600">
+            Key Takeaway
+          </h3>
+          <p className="mt-1 leading-7">
+            {result.keyTakeaway}
+          </p>
         </div>
 
       </div>
-
     </div>
   );
 }
