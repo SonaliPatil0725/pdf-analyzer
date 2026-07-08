@@ -5,10 +5,10 @@ import { analyzePdf } from "@/lib/gemini";
 
 export async function POST(request: NextRequest) {
   try {
-    console.log("✅ Step 1: Request received");
+    console.log("Step 1: Request received");
 
     const body = await request.json();
-    console.log("✅ Step 2: Body parsed");
+    console.log("Step 2: Body parsed");
 
     const { pdfUrl } = body;
 
@@ -24,10 +24,10 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    console.log("✅ Step 3: URL validated");
+    console.log("Step 3: URL validated");
 
     const pdfBuffer = await downloadPdf(pdfUrl);
-    console.log("✅ Step 4: PDF downloaded");
+    console.log("Step 4: PDF downloaded");
     console.log("Buffer Size:", pdfBuffer.length);
 
     const analysis = await analyzePdf(pdfBuffer);
@@ -49,7 +49,7 @@ export async function POST(request: NextRequest) {
     data: parsedAnalysis,
   });
   } catch (error) {
-    console.error("❌ FULL ERROR:", error);
+    console.error("FULL ERROR:", error);
 
     return NextResponse.json(
       {
