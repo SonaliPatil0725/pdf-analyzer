@@ -1,15 +1,24 @@
-export function validatePdfUrl(pdfUrl: string): string | null {
-  // Check if the URL is empty
-  if (!pdfUrl.trim()) {
-    return "PDF URL is required.";
+export function validatePdfUrl(url: string): string | null {
+  if (!url.trim()) {
+    return "Please enter a PDF URL.";
   }
 
   try {
-    const url = new URL(pdfUrl);
+    const parsedUrl = new URL(url);
 
-    // Allow only HTTP or HTTPS URLs
-    if (!["http:", "https:"].includes(url.protocol)) {
-      return "Only HTTP or HTTPS URLs are allowed.";
+    if (
+      parsedUrl.protocol !== "http:" &&
+      parsedUrl.protocol !== "https:"
+    ) {
+      return "Please enter a valid URL starting with http:// or https://.";
+    }
+
+    // Detect Google Drive links
+    if (
+      parsedUrl.hostname.includes("drive.google.com") ||
+      parsedUrl.hostname.includes("docs.google.com")
+    ) {
+      return "Google Drive links are not supported. Please provide a direct, publicly accessible PDF URL.";
     }
 
     return null;
